@@ -8,5 +8,10 @@
     "value": "chronoserpent",
     "text": "Chronoserpiente",
     "className": "universal"
+  },
+  {
+    "value": "doctor_doom_doomsday",
+    "text": "Doctor Doom Doomsday",
+    "className": "science"
   }
 ]
