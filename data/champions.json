@@ -13,5 +13,10 @@
     "value": "doctor_doom_doomsday",
     "text": "Doctor Doom Doomsday",
     "className": "science"
+  },
+  {
+    "value": "doctor_doom_stellar_forge",
+    "text": "Doctor Doom Stellar Forge",
+    "className": "cosmic"
   }
 ]
