@@ -194,6 +194,19 @@
     }
   }
 
+  function drawPortraitBackground(tier) {
+    // Same inner background as the original PreviewBox renderer. The 7★
+    // assets already contain their background, including the Ascension frame.
+    if (tier < 1 || tier > 6) return;
+    const colors = ['black', '#3b2427', '#4d4d4d', 'gold', 'red', 'cyan'];
+    const gradient = ctx.createRadialGradient(250, 225, 0, 250, 225, 256);
+    gradient.addColorStop(0, colors[tier - 1]);
+    gradient.addColorStop(1, 'black');
+    ctx.fillStyle = gradient;
+    const topOffset = tier === 5 ? 0 : 15;
+    ctx.fillRect(105, 125 - topOffset, 290, 205 + topOffset);
+  }
+
   function drawFrameAndPortrait() {
     const portrait = originalCanvas('portrait');
     const hasPortrait = hasPixels(portrait);
@@ -206,6 +219,8 @@
     ctx.beginPath();
     ctx.rect(0, 0, 500, 320);
     ctx.clip();
+
+    drawPortraitBackground(tier);
 
     // Normal: champion-frame-X.png; Ascensión+: old_champion-frame-7.png.
     if (fallback) {
