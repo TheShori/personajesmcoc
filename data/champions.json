@@ -18,5 +18,10 @@
     "value": "doctor_doom_stellar_forge",
     "text": "Doctor Doom Stellar Forge",
     "className": "cosmic"
+  },
+  {
+    "value": "cerastes",
+    "text": "Cerastes",
+    "className": "tech"
   }
 ]
