@@ -23,5 +23,10 @@
     "value": "cerastes",
     "text": "Cerastes",
     "className": "tech"
+  },
+  {
+    "value": "glykhan",
+    "text": "Glykhan",
+    "className": "universal"
   }
 ]
