@@ -90,9 +90,17 @@
 
   function announce(value) {
     if (!value) return;
-    // Apply the catalogue class only when changing champion. Manual class
-    // adjustments stay intact when switching tabs or refreshing the controls.
+    // Apply catalogue details when changing champion. Manual edits stay
+    // intact when switching tabs or refreshing the controls.
     if (value !== selectedChampion) {
+      const champion = window.PortrayerCatalogue?.get(value) ||
+        getOptions(original).find(option => option.value === value);
+      const nameLabel = [...app.querySelectorAll('label')].find(label =>
+        /nombre\s+del\s+(personaje|campe[oó]n)|character\s+name|champion\s+name/i.test(label.textContent || ''));
+      const nameInput = nameLabel?.querySelector('input[type="text"],textarea');
+      if (nameInput && champion?.text) {
+        setModel(nameInput, champion.text.trim().toLocaleUpperCase('es-ES'));
+      }
       const classSelect = app.querySelector('select#class');
       const className = window.PortrayerCatalogue?.get(value)?.className;
       if (classSelect && className && classSelect.value !== className) {
